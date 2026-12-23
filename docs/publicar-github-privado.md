@@ -3,7 +3,7 @@
 Este repo es un marketplace de Claude Code (`.claude-plugin/marketplace.json`, nombre `factory-hub`) que lista el plugin `software-factory` (`plugins/software-factory/`).
 
 ## 1. Antes de subir
-1. Reemplaza `TU_NOMBRE` en `plugins/software-factory/.claude-plugin/plugin.json` y en `.claude-plugin/marketplace.json`.
+1. Revisa que tu nombre aparezca en `plugins/software-factory/.claude-plugin/plugin.json` y en `.claude-plugin/marketplace.json`.
 2. Valida (necesita Claude Code instalado):
    ```bash
    claude plugin validate ./plugins/software-factory

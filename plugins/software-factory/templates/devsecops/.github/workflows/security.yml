@@ -49,6 +49,7 @@ jobs:
             --sarif --output semgrep.sarif --error --severity ERROR
       - uses: github/codeql-action/upload-sarif@v4   # verify current major, pin by SHA
         if: always()
+        continue-on-error: true   # private repos without GitHub Code Security cannot receive SARIF; the semgrep step above is the gate
         with:
           sarif_file: semgrep.sarif
           category: semgrep
@@ -64,8 +65,12 @@ jobs:
           persist-credentials: false
       - name: osv-scanner
         run: |
+          rc=0
           docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:latest \
-            scan source -r /src
+            scan source -r /src || rc=$?
+          # 128 = no packages found (e.g. a static site without a lockfile)
+          if [ "$rc" -eq 128 ]; then echo "No dependencies to scan"; exit 0; fi
+          exit "$rc"
 
   iac:
     name: IaC & Dockerfiles (trivy config)

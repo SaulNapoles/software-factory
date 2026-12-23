@@ -75,7 +75,7 @@ gh auth setup-git
 
 ### Paso 3. Sube la fábrica a tu GitHub (privado)
 1. Descomprime `software-factory.zip` en tu carpeta de Documentos.
-2. Abre los archivos `plugins/software-factory/.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` con un editor de texto (Bloc de notas o TextEdit en modo texto plano) y cambia `TU_NOMBRE` por tu nombre. Guarda.
+2. Abre los archivos `plugins/software-factory/.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` con un editor de texto (Bloc de notas o TextEdit en modo texto plano) y revisa que aparezca tu nombre. Guarda.
 3. En la Terminal:
 ```
 cd ~/Documents/software-factory

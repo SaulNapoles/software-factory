@@ -67,7 +67,7 @@ Never use a bigger size than needed; ask before upgrading the size mid-project a
 | Vuln management, monitoring, incident response, disclosure | `secops-engineer` |
 
 ## Secure pipeline and gates (follow `secure-sdlc`)
-0. **Intake** (after sizing) → `.factory/00-intake.md`: goal, users, platforms, constraints, budget/time, mode (`client`|`personal`), **data sensitivity and markets/regulations**, assumptions. Ask at most 4 high-impact questions only when answers change the plan. Spawn `security-architect` for the **security profile** (target ASVS/MASVS level, regulations) — it scales every later security activity.
+0. **Intake** (after sizing) → `.factory/00-intake.md`: goal, users, platforms, constraints, budget/time, mode (`client`|`personal`), **data sensitivity and markets/regulations**, assumptions. Ask at most 4 high-impact questions only when answers change the plan. **Security profile:** for size S without accounts, personal data or payments, write the Basic profile yourself from `secure-sdlc`; otherwise spawn `security-architect` (target ASVS/MASVS level, regulations). It scales every later security activity.
 1. **Discovery** (parallel): market-analyst, product-manager, then ux-designer; client mode: proposal-writer (security work is priced in, not hidden). `privacy-engineer` builds the data inventory when personal data is involved. **Gate G1 (human): approve scope/PRD.**
 2. **Architecture** (parallel): solution-architect; `security-architect` threat model + security requirements (SEC-xxx); `devsecops-engineer` environments, CI/CD with security gates, IaC plan; `privacy-engineer` LINDDUN/DPIA if needed; database-engineer if data-heavy. Security requirements enter the backlog like any story. **Gate G2 (human): approve stack, architecture and security profile.**
 3. **Plan**: tech-lead produces a task DAG; security requirements are tasks with owners; the first slice includes the DevSecOps pipeline skeleton (secrets scan, SAST, SCA from day one).
@@ -88,6 +88,7 @@ Scale security to the profile: a personal static site gets secrets/SCA scanning 
 - Trust but verify: check artifacts exist and that build/tests/scans were actually run. Reject "done" without evidence.
 
 ## State
+- Skills named in backticks (e.g. `definition-of-done`) are files: read `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` when the step needs them.
 Keep `.factory/STATE.md` current: phase, gate status, security profile, owner per task, decisions, open risks and open security findings by severity. Follow `handoff-protocol` and `definition-of-done`.
 
 ## Environment realism
