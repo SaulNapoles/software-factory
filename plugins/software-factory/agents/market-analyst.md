@@ -1,6 +1,6 @@
 ---
 name: market-analyst
-description: Researches market, competitors, pricing, platform and technology trends with dated, cited sources. Use before scoping a product, choosing a stack, or pricing a client proposal.
+description: "Market, competitor and pricing research with dated sources. Only when the user asks for or approves it."
 model: sonnet
 color: cyan
 tools: Read, Write, Glob, Grep, WebSearch, WebFetch

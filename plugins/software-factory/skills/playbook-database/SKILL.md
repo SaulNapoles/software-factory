@@ -1,6 +1,7 @@
 ---
 name: playbook-database
 description: Practical playbook for data modeling, PostgreSQL by default, migrations, indexing, query tuning, caching, search, multi-tenancy and backups. Use for schema design or database performance work.
+disable-model-invocation: true
 ---
 
 # Database playbook

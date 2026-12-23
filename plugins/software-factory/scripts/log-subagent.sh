@@ -9,7 +9,7 @@ mkdir -p "$DIR/logs" 2>/dev/null || exit 0
 
 AGENT="$(json_get .agent_type)"
 [ -n "$AGENT" ] || AGENT="$(json_get .subagent_type)"
-[ -n "$AGENT" ] || AGENT="unknown"
+[ -n "$AGENT" ] || exit 0   # internal helpers have no type; logging them only adds noise
 TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 printf '{"ts":"%s","event":"subagent_stop","agent":"%s"}\n' "$TS" "$AGENT" >> "$DIR/logs/activity.jsonl" 2>/dev/null

@@ -1,6 +1,7 @@
 ---
 name: threat-modeling
 description: Lightweight, repeatable threat modeling - data-flow diagram, trust boundaries, STRIDE for security and LINDDUN for privacy, abuse cases, risk rating and traceable mitigations (SEC-xxx). Use at architecture time and whenever a change adds attack surface.
+disable-model-invocation: true
 ---
 
 # Threat modeling

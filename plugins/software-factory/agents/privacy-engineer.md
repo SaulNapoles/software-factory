@@ -1,6 +1,6 @@
 ---
 name: privacy-engineer
-description: Privacy by design and data protection - data inventory and flow maps, LINDDUN privacy threats, DPIA/impact assessments, consent and data-subject rights, retention/deletion, third-party SDK review, store privacy declarations (App Privacy labels, Play Data safety) and regional laws (GDPR, CCPA/CPRA, Mexico LFPDPPP, LGPD). Use whenever personal data, analytics, ads, health, location, minors or AI training data are involved.
+description: "Personal data inventory, DPIA, consent and store privacy declarations. Only when the user asks for or approves it."
 model: sonnet
 color: pink
 tools: Read, Write, Glob, Grep, Bash, WebSearch, WebFetch

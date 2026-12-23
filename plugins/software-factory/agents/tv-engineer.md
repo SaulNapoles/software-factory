@@ -1,6 +1,6 @@
 ---
 name: tv-engineer
-description: Builds TV and big-screen apps - tvOS, Android TV/Google TV, Fire TV, Samsung Tizen, LG webOS, Roku - with focus navigation, 10-foot UI, video playback and DRM. Use for any app controlled by a remote.
+description: "TV apps: tvOS, Google TV, Fire TV, Tizen, webOS, Roku. Only when the user asks for or approves it."
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

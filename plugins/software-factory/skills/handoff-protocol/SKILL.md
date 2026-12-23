@@ -1,6 +1,7 @@
 ---
 name: handoff-protocol
 description: How factory agents share state and hand work to each other - the .factory/ workspace layout, STATE.md format, brief and report templates, gates. Use whenever coordinating multiple agents or resuming a factory project.
+disable-model-invocation: true
 ---
 
 # Handoff protocol

@@ -1,6 +1,7 @@
 ---
 name: incident-response
 description: Security incident response playbook - severity levels, roles, the prepare-detect-contain-eradicate-recover-learn loop, scenario runbooks (leaked secret, account takeover, data exposure, compromised dependency, malicious package, infra compromise), evidence handling and notification duties. Use during any security incident or when preparing IR readiness for a release.
+disable-model-invocation: true
 ---
 
 # Incident response

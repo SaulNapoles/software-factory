@@ -1,6 +1,7 @@
 ---
 name: playbook-iot
 description: Playbook for embedded and IoT - ESP32/PlatformIO/ESP-IDF, Raspberry Pi edge, Zephyr/FreeRTOS, MQTT, BLE, OTA updates, provisioning, power and fleet observability. Use for firmware and device-to-cloud systems.
+disable-model-invocation: true
 ---
 
 # Embedded / IoT playbook

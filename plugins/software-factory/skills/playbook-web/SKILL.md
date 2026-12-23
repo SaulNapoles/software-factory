@@ -1,6 +1,7 @@
 ---
 name: playbook-web
 description: Practical playbook for web apps and sites - framework choice, project structure, data fetching, forms, performance (Core Web Vitals), accessibility, SEO, PWA, testing and deployment. Use when building or reviewing browser-based UI.
+disable-model-invocation: true
 ---
 
 # Web playbook

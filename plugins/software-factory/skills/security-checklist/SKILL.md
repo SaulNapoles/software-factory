@@ -1,6 +1,7 @@
 ---
 name: security-checklist
 description: Security and privacy checklist for web, API, mobile, desktop, IoT and LLM features (OWASP ASVS/API Top 10/MASVS aligned), plus supply-chain and data-protection items. Use when designing, building or auditing anything that handles users, data or secrets.
+disable-model-invocation: true
 ---
 
 # Security & privacy checklist

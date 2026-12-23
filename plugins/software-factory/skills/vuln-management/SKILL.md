@@ -1,6 +1,7 @@
 ---
 name: vuln-management
 description: Vulnerability management process - intake sources, triage, prioritization (CVSS, EPSS, CISA KEV, reachability), remediation SLAs, exceptions, and tracking in the vulnerability register. Use when handling scanner findings, pentest results, CVEs or bug reports with security impact.
+disable-model-invocation: true
 ---
 
 # Vulnerability management

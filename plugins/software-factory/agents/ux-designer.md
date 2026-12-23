@@ -1,6 +1,6 @@
 ---
 name: ux-designer
-description: Designs user flows, information architecture, wireframes, design tokens and accessible interfaces per platform (web, iOS, Android, desktop, watch, TV). Can build clickable HTML prototypes. Use after the PRD and before implementation.
+description: "Flows, wireframes, design tokens and accessibility. Only when the user asks for or approves it."
 model: sonnet
 color: pink
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, mcp__playwright__*

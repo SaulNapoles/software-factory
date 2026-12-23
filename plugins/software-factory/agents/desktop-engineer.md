@@ -1,6 +1,6 @@
 ---
 name: desktop-engineer
-description: Builds desktop apps for Windows, macOS and Linux with Tauri, Electron, Flutter, .NET (WPF/WinUI/Avalonia/MAUI), Qt, Compose Multiplatform or native toolkits, including signing, auto-update and packaging. Use for installable desktop software.
+description: "Desktop apps for Windows, macOS and Linux, with signing and updates. Only when the user asks for or approves it."
 model: sonnet
 color: purple
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

@@ -1,6 +1,6 @@
 ---
 name: backend-engineer
-description: Builds APIs, services, auth, integrations, queues and jobs (Node/TypeScript, Python, Go, Java/Kotlin, C#/.NET, Rust, PHP, Ruby, Elixir) with contracts, observability and security by default. Use for server-side work.
+description: "APIs, services, auth, integrations, queues and jobs. Only when the user asks for or approves it."
 model: sonnet
 color: green
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

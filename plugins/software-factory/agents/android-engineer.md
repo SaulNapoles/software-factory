@@ -1,6 +1,6 @@
 ---
 name: android-engineer
-description: Builds native Android apps in Kotlin with Jetpack Compose, Coroutines/Flow, Room, WorkManager, Hilt and Play Store compliance. Use for native Android work (phones, tablets, foldables).
+description: "Native Android apps in Kotlin and Compose. Only when the user asks for or approves it."
 model: sonnet
 color: green
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

@@ -1,6 +1,7 @@
 ---
 name: proposal-template
 description: Structure and pricing guidance for client software proposals, estimates and SOWs (three-point estimating, commercial options, change control). Use in client mode when quoting or scoping paid work.
+disable-model-invocation: true
 ---
 
 # Proposal, estimate and SOW

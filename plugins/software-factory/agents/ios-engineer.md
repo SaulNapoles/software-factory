@@ -1,6 +1,6 @@
 ---
 name: ios-engineer
-description: Builds native Apple apps in Swift (iOS, iPadOS, macOS, plus shared code with watchOS/tvOS) with SwiftUI, concurrency, persistence, App Store compliance. Use for native Apple platform work.
+description: "Native Apple apps in Swift and SwiftUI. Only when the user asks for or approves it."
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

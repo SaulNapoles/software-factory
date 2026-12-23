@@ -1,6 +1,7 @@
 ---
 name: playbook-desktop
 description: Playbook for desktop apps - Tauri vs Electron vs Flutter/Compose vs .NET vs Qt vs native, IPC security, auto-update, code signing, notarization and installers per OS. Use for installable Windows/macOS/Linux software.
+disable-model-invocation: true
 ---
 
 # Desktop playbook

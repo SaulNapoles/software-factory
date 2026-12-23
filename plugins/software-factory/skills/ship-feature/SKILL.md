@@ -1,16 +1,21 @@
 ---
 name: ship-feature
-description: Add a feature to an existing project through a lightweight secure pipeline - story, threat check, design if needed, plan, implement, test, review, AppSec where the surface is sensitive.
-argument-hint: "<feature description>"
+description: Add one feature to an existing project - scope, build, test, verify. One agent by default; --team for large or sensitive features.
+argument-hint: "<feature description> [--team]"
 disable-model-invocation: true
 ---
 
-Act as the Orchestrator for a **single feature**: `$ARGUMENTS`
+> **One agent by default.** Do the work yourself in this session. The roles named below are areas to cover, not agents to launch. Launch several only if the arguments include `--team` or the user agrees after you name each agent, what it adds, and that each one spends its own usage. Never swap in general-purpose agents to get around this.
+> Skills in backticks are files: read `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` only when a step needs one. Role details: `${CLAUDE_PLUGIN_ROOT}/agents/<name>.md`.
 
-1. Read `.factory/STATE.md`, PRD, architecture, ADRs and `07-security/` (if present) and the relevant code area. If the project has no `.factory/`, run a quick `audit-project` scan first or work from README and CLAUDE.md.
-2. `product-manager`: add the story (US-xxx) with Gherkin acceptance criteria. Skip for trivial changes; state why.
-3. **Threat check**: if the feature adds an entry point, role, data class, integration, payment, permission or AI capability, spawn `security-architect` to update the threat model and add SEC/PRIV requirements (and `privacy-engineer` for new personal data). Otherwise note "no new attack surface" with the reason.
-4. `ux-designer` only if the UI changes; `solution-architect` only for a new component, contract or major decision (ADR).
-5. `tech-lead` plans the slice and dispatches the owning engineer(s) (mind multi-platform parity).
-6. `qa-engineer` adds tests; `code-reviewer` reviews; `appsec-engineer` reviews and adds security tests when step 3 found new surface. Pipeline security gates must pass.
-7. Verify build/tests/scans with real output; summarize the diff, verification and rollout/flag plan. Offer to open a PR following `git-conventions` (no push/merge without approval).
+Deliver a **single feature**: `$ARGUMENTS`
+
+1. Read `CLAUDE.md`, `.factory/STATE.md` if present, and only the code the feature touches. Do not launch an audit first.
+2. **Agree the scope:** 3 to 7 testable acceptance criteria and what is out of scope. If the request already has them, use them and do not ask again. Ask only when an answer changes what gets built.
+3. **Threat check, in one line:** does it add an entry point, role, personal data, integration, payment, permission or AI capability? If not, write "no new attack surface" and move on. If so, apply `security-checklist` to that surface and tell the user a specialist review (`appsec-engineer`) is worth its cost.
+4. Implement in small steps with tests for each criterion, following the project's conventions.
+5. **Verify with real output:** tests, types, build, and a check of the actual behavior (browser at phone size for UI).
+6. **Independent review:** offer one `code-reviewer` on the diff. Recommend it for money, saved data, auth or large diffs; recommend skipping it for the rest.
+7. Summarize: criteria met, how each was checked, what was not verified. Offer the commit and PR following `git-conventions`; no push or merge without approval.
+
+**With `--team`:** `tech-lead` plans and dispatches only the engineers that the platforms need, then `qa-engineer` and `code-reviewer`; add `ux-designer`, `solution-architect`, `security-architect` or `privacy-engineer` only when this feature needs that decision.

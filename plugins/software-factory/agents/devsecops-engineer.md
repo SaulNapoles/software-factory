@@ -1,6 +1,6 @@
 ---
 name: devsecops-engineer
-description: Builds secure delivery - CI/CD with security gates (secrets, SAST, SCA, IaC, container, DAST, SBOM, signing/provenance), hardened environments, infrastructure as code, policy as code, observability and release automation for web, backend, mobile and desktop. Use for any pipeline, infra or environment work.
+description: "CI/CD with security gates, environments, IaC and observability. Only when the user asks for or approves it."
 model: sonnet
 color: orange
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

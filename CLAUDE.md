@@ -7,4 +7,5 @@ Este repo es un marketplace de Claude Code (`factory-hub`) con un solo plugin en
 - Los agentes de plugin ignoran `hooks`, `mcpServers`, `permissionMode` e `initialPrompt` en su frontmatter.
 - Al publicar, sube `version` en `plugin.json` y en `README.md`.
 - Prompts de agentes en inglés; documentación para el usuario en español.
-- Pendientes priorizados: `docs/revision-0.4.0.md`.
+- Ningún flujo lanza agentes sin permiso y ninguna skill carga su descripción en cada sesión; `tests/structure.py` lo comprueba.
+- Pendientes priorizados: `docs/revision-0.5.0.md`.

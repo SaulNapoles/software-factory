@@ -1,6 +1,7 @@
 ---
 name: definition-of-done
 description: The factory's definition of done for tasks, features and releases - quality and security criteria agents must satisfy with evidence before reporting done. Use before marking any work complete or reviewing completion claims.
+disable-model-invocation: true
 ---
 
 # Definition of Done

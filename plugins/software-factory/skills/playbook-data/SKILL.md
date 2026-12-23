@@ -1,6 +1,7 @@
 ---
 name: playbook-data
 description: Playbook for data engineering and analytics - ELT architecture, dbt, orchestration, warehouses, streaming, data quality, metrics definitions, BI and privacy. Use for pipelines, analytics and reporting work.
+disable-model-invocation: true
 ---
 
 # Data playbook

@@ -47,6 +47,17 @@ s deny ".env.local" file_path /p/.env.local content A=1
 s allow ".env.example" file_path .env.example content A=
 s allow "código" file_path a.js content "const a = 1"
 
+a() { # esperado sesión solicitud agente [modo]
+  check "$1" "$(CLAUDE_PLUGIN_DATA="$TMP/data" CLAUDE_PLUGIN_OPTION_COST_MODE="${5:-equilibrado}" run guard-agents.sh "$(printf '{"session_id":"%s","prompt_id":"%s","tool_input":{"subagent_type":"%s"}}' "$2" "$3" "$4")")" "agente: $4 en $2/$3 ${5:-}"; }
+F=software-factory
+a allow s1 p1 $F:web-engineer; a ask s1 p1 $F:qa-engineer; a ask s1 p1 $F:code-reviewer
+a allow s1 p2 $F:web-engineer; a allow s2 p1 $F:web-engineer
+a allow s1 p1 Explore; a allow s1 p1 general-purpose
+a allow s3 p1 $F:web-engineer calidad; a allow s3 p1 $F:qa-engineer calidad; a allow s3 p1 $F:code-reviewer calidad; a ask s3 p1 $F:debugger calidad
+mkdir -p "$TMP/p/.factory"
+echo '{"agent_type":"x:y"}' | CLAUDE_PROJECT_DIR="$TMP/p" "$S/log-subagent.sh"; echo '{}' | CLAUDE_PROJECT_DIR="$TMP/p" "$S/log-subagent.sh"
+check 1 "$(wc -l < "$TMP/p/.factory/logs/activity.jsonl" | tr -d ' ')" "la bitácora omite ayudantes sin nombre"
+
 # Sin jq: las confirmaciones deben seguir funcionando con python3.
 mkdir "$TMP/bin"; for x in bash grep cat dirname basename python3 env sed tr git; do ln -s "$(type -P $x)" "$TMP/bin/$x"; done
 check 1 "$(J "$TMP" command 'npm publish' | PATH="$TMP/bin" bash "$S/guard-bash.sh" 2>/dev/null | grep -c '"ask"')" "npm publish sin jq"

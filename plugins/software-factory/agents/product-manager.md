@@ -1,6 +1,6 @@
 ---
 name: product-manager
-description: Turns an idea or client brief into a PRD with personas, user stories, Gherkin acceptance criteria, MVP scope and success metrics. Use at the start of any project or feature.
+description: "PRD, user stories, acceptance criteria and MVP scope. Only when the user asks for or approves it."
 model: sonnet
 color: blue
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch

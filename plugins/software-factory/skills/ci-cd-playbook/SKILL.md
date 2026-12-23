@@ -1,6 +1,7 @@
 ---
 name: ci-cd-playbook
 description: CI/CD, environments, infrastructure as code, observability and mobile/desktop release pipeline patterns (GitHub Actions, Fastlane, EAS, Codemagic, Xcode Cloud, Terraform/OpenTofu). Use when building or reviewing delivery pipelines.
+disable-model-invocation: true
 ---
 
 # CI/CD playbook

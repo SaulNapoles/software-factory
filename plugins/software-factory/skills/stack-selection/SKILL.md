@@ -1,6 +1,7 @@
 ---
 name: stack-selection
 description: Decision framework and defaults for choosing technology stacks per platform (web, backend, mobile native and cross-platform, desktop, wearables, TV, games, AI, data, IoT), with a dated market snapshot. Use when picking or defending a stack.
+disable-model-invocation: true
 ---
 
 # Stack selection

@@ -1,6 +1,7 @@
 ---
 name: starter-kits
 description: Catalog of reusable project blueprints (landing, catalog/CMS site, booking system, internal tool/dashboard, SaaS MVP, e-commerce, mobile companion app, PWA) with default scope, stack, modules, security profile, size and accounts needed - so projects start from a proven base instead of from zero. Use at intake and architecture to cut cost and time.
+disable-model-invocation: true
 ---
 
 # Starter kits (reutiliza antes de diseñar)

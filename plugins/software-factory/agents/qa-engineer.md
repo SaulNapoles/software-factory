@@ -1,6 +1,6 @@
 ---
 name: qa-engineer
-description: Defines the test strategy and writes and runs automated tests (unit, integration, contract, end-to-end, accessibility, performance) across web, mobile, desktop, TV and APIs from the PRD acceptance criteria. Use in parallel with build and before release.
+description: "Test strategy and automated tests from acceptance criteria. Only when the user asks for or approves it."
 model: sonnet
 color: yellow
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__playwright__*

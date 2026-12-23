@@ -1,6 +1,7 @@
 ---
 name: playbook-wearables
 description: Playbook for smartwatch and wearable apps - watchOS, Wear OS (Tiles, complications, Health Services), Garmin Connect IQ, companion sync, battery and glanceable design. Use for anything worn on the wrist.
+disable-model-invocation: true
 ---
 
 # Wearables playbook

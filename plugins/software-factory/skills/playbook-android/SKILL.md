@@ -1,6 +1,7 @@
 ---
 name: playbook-android
 description: Playbook for native Android apps in Kotlin - Jetpack Compose architecture, coroutines/Flow, Room, WorkManager, Hilt, adaptive layouts, R8, testing and Google Play target-API requirements. Use for native Android work.
+disable-model-invocation: true
 ---
 
 # Android playbook

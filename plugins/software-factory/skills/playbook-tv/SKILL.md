@@ -1,6 +1,7 @@
 ---
 name: playbook-tv
 description: Playbook for TV apps - tvOS, Android TV/Google TV, Fire TV, Samsung Tizen, LG webOS, Roku - covering focus navigation, 10-foot UI, video streaming/DRM, performance on low-end devices and store certification. Use for remote-controlled big-screen apps.
+disable-model-invocation: true
 ---
 
 # TV playbook

@@ -1,6 +1,7 @@
 ---
 name: git-conventions
 description: Git branching, Conventional Commits, PR and versioning conventions used by all factory agents. Use when committing, branching, opening PRs or cutting releases.
+disable-model-invocation: true
 ---
 
 # Git conventions

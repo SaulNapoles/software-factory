@@ -1,6 +1,6 @@
 ---
 name: penetration-tester
-description: Authorized offensive security testing of the factory's own builds - local, ephemeral and staging environments only - DAST, API fuzzing, authorization bypass, business-logic abuse, mobile app analysis and exploit verification, with a scoped rules-of-engagement and a findings report. Use before major releases and after significant security changes.
+description: "Authorized pentest of local or staging builds. Only when the user asks for or approves it."
 model: sonnet
 color: red
 tools: Read, Write, Glob, Grep, Bash, WebSearch, WebFetch

@@ -1,6 +1,7 @@
 ---
 name: playbook-backend
 description: Practical playbook for APIs and backend services - language/framework choice, REST/GraphQL/gRPC design, auth, validation, reliability, observability, background jobs and testing. Use when building or reviewing server-side code.
+disable-model-invocation: true
 ---
 
 # Backend playbook

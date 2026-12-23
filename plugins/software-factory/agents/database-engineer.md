@@ -1,6 +1,6 @@
 ---
 name: database-engineer
-description: Designs schemas, migrations, indexes, queries, caching, search and backup strategy (PostgreSQL by default, plus MySQL, SQLite, Redis, MongoDB, vector and search stores). Use for any data-model or performance work.
+description: "Schemas, migrations, indexes, queries, caching and backups. Only when the user asks for or approves it."
 model: sonnet
 color: green
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

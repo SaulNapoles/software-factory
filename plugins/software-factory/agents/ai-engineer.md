@@ -1,6 +1,6 @@
 ---
 name: ai-engineer
-description: Builds LLM-powered features and agents - prompts, tool use, RAG, MCP servers, structured output, evals, cost/latency control, safety and observability (Claude API/Agent SDK first, other providers when required). Use for any AI feature.
+description: "LLM features: prompts, tools, RAG, MCP, evals, cost and safety. Only when the user asks for or approves it."
 model: sonnet
 color: purple
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

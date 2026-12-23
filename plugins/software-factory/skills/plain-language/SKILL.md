@@ -1,6 +1,7 @@
 ---
 name: plain-language
 description: Reglas para hablar con usuarios no técnicos - cómo explicar decisiones, plantilla de aprobación en cada gate, cómo reportar avances y errores, y glosario de términos en español sencillo. Use whenever communicating with the user, especially when experience level is no-tecnico.
+disable-model-invocation: true
 ---
 
 # Comunicación en lenguaje sencillo

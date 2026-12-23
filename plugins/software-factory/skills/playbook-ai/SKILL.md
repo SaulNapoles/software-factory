@@ -1,6 +1,7 @@
 ---
 name: playbook-ai
 description: Playbook for building LLM features and agents - architecture ladder (prompt, tools, RAG, agents), Claude API/Agent SDK usage, structured outputs, evals, cost/latency, safety and observability. Use for any AI-powered product feature.
+disable-model-invocation: true
 ---
 
 # AI / LLM playbook

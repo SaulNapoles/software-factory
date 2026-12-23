@@ -1,6 +1,6 @@
 ---
 name: web-engineer
-description: Builds web front-ends and full-stack web apps (React/Next.js, Vue/Nuxt, Svelte/SvelteKit, Angular, Astro, PWAs, landing pages) with TypeScript, accessibility and performance budgets. Use for any browser-based UI.
+description: "Web front-ends and full-stack web apps. Only when the user asks for or approves it."
 model: sonnet
 color: blue
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*, mcp__playwright__*

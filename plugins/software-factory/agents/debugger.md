@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: Root-cause analysis and minimal fixes for bugs, crashes, flaky tests and production incidents across any stack - reproduce, isolate, fix, add a regression test. Use for hotfixes and failing builds.
+description: "Reproduces a bug, finds the root cause, fixes it and adds a regression test. Only when the user asks for or approves it."
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

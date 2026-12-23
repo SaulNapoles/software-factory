@@ -1,6 +1,7 @@
 ---
 name: testing-strategy
 description: Test pyramid, tooling per platform, determinism rules, quality gates and bug-report format for the factory. Use when planning, writing or reviewing tests.
+disable-model-invocation: true
 ---
 
 # Testing strategy

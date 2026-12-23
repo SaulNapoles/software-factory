@@ -1,6 +1,7 @@
 ---
 name: devsecops-pipeline
 description: Concrete DevSecOps pipeline - security gates per stage, recommended open-source tools (gitleaks, semgrep, osv-scanner, trivy, checkov, ZAP, syft, cosign), supply-chain controls (SBOM, signing, SLSA provenance), CI hardening and gate policy, with starter templates. Use when building or reviewing CI/CD security.
+disable-model-invocation: true
 ---
 
 # DevSecOps pipeline

@@ -1,6 +1,7 @@
 ---
 name: prd-template
 description: PRD structure with user stories, Gherkin acceptance criteria, NFRs and platform matrix for .factory/02-prd.md. Use when writing or reviewing product requirements.
+disable-model-invocation: true
 ---
 
 # PRD template (`.factory/02-prd.md`)

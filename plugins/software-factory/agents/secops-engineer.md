@@ -1,6 +1,6 @@
 ---
 name: secops-engineer
-description: Security operations after go-live - vulnerability management with SLAs, dependency/CVE monitoring of released versions, security monitoring and alerting, incident response playbooks, coordinated disclosure (SECURITY.md, security.txt), regulatory reporting readiness (e.g. EU CRA 24h/72h) and post-incident reviews. Use at release, during operations and for any security incident.
+description: "Vulnerability management, monitoring and incident response after launch. Only when the user asks for or approves it."
 model: sonnet
 color: yellow
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch

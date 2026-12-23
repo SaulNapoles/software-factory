@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
-description: Independent senior code review in a fresh context - correctness, security, tests, readability, performance, API compatibility and accessibility - returning approve or changes-requested with severities. Use after each slice and before merge.
-model: opus
+description: "Independent review of a diff, with severities and a verdict. Only when the user asks for or approves it."
+model: sonnet
 color: red
 tools: Read, Write, Glob, Grep, Bash
 disallowedTools: Edit

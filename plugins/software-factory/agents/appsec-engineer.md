@@ -1,6 +1,6 @@
 ---
 name: appsec-engineer
-description: Application security engineer embedded in the build - secure code review of each slice, SAST/SCA finding triage, security unit and abuse-case tests, secure-coding fixes for assigned defects, mobile (MASVS), desktop, API and LLM-feature security. Use per slice that touches auth, data, input handling, payments, permissions, dependencies or AI features.
+description: "Secure review and security tests for auth, data, payments, uploads or AI code. Only when the user asks for or approves it."
 model: sonnet
 color: red
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch

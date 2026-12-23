@@ -2,10 +2,10 @@
 
 Plugin privado de Claude Code: 31 agentes y 50 skills que llevan una idea, el brief de un cliente o un código existente hasta una versión lista para publicar, con seguridad en cada fase y tres aprobaciones humanas.
 
-**Versión:** 0.4.0 · **Marketplace:** `factory-hub` · **Licencia:** privada
+**Versión:** 0.5.0 · **Marketplace:** `factory-hub` · **Licencia:** privada
 
 - ¿No programas? Empieza por la [guía para personas que no programan](docs/guia-no-programadores.md).
-- Qué se revisó y qué falta: [revisión 0.4.0](docs/revision-0.4.0.md).
+- Qué cambió y qué falta: [revisión 0.5.0](docs/revision-0.5.0.md).
 
 ## Instalación
 
@@ -18,7 +18,7 @@ cd mi-proyecto
 claude plugin install software-factory@factory-hub --scope project
 ```
 
-Instálalo **por proyecto**: el plugin agrega unos 5,000 tokens a cada sesión donde está activo (medido con `claude plugin details software-factory`).
+Instálalo **por proyecto**, para que no agregue nada a los que no lo usan.
 
 Después ejecuta `/plugin configure software-factory@factory-hub`:
 
@@ -51,7 +51,9 @@ O en una sesión normal, con `/software-factory:<comando>`:
 
 ## Cómo funciona
 
-El orquestador clasifica el proyecto (XS, S, M o L) y usa solo los agentes que ese tamaño necesita. Los agentes se pasan el trabajo por archivos en `.factory/`, dentro de cada proyecto; `STATE.md` permite retomar otro día.
+**Un agente por defecto.** Claude hace el trabajo en tu sesión y usa los 31 roles como áreas por cubrir, no como agentes que lanzar. Clasifica el proyecto (XS, S, M o L) y cubre solo lo que ese tamaño necesita. Para usar un equipo, agrega `--team` al comando: te dirá qué agentes propone y por qué.
+
+Cada solicitud puede lanzar **1 agente** de la fábrica (3 en modo `calidad`); del siguiente en adelante, un hook te pide permiso. Para cambiar el límite, define `SOFTWARE_FACTORY_MAX_AGENTS` en tu entorno. El trabajo queda en archivos en `.factory/`, dentro de cada proyecto; `STATE.md` permite retomar otro día.
 
 | Aprobación | Qué apruebas |
 |---|---|
@@ -65,6 +67,7 @@ El orquestador clasifica el proyecto (XS, S, M o L) y usa solo los agentes que e
 |---|---|
 | `guard-bash` | Bloquea borrados masivos, force-push a main y scripts remotos. Pide confirmación para publicar, desplegar, tocar bases remotas, hacer push a main o escanear objetivos no locales. |
 | `guard-commit` | Revisa lo que entra al commit y lo bloquea si hay secretos o archivos `.env`. Usa `gitleaks` además, si está instalado. |
+| `guard-agents` | Pide permiso cuando una solicitud lanza más agentes que el límite. |
 | `guard-secrets` | Impide escribir llaves o archivos `.env` reales. |
 | `autoformat` | Formatea con la herramienta del proyecto. |
 | `session-start`, `log-subagent` | Recuperan el estado y registran la actividad. |
@@ -91,6 +94,13 @@ plugins/software-factory/           agents/ skills/ hooks/ scripts/ templates/
 docs/                               guías, mercado, revisión
 tests/                              pruebas de hooks y de estructura
 ```
+
+## Gastar menos
+
+- `/clear` al cambiar de tarea o al terminar una fase: el estado queda en `.factory/`.
+- `/model sonnet` para el trabajo normal.
+- `/mcp`: desactiva en el proyecto los servidores que no uses.
+- `quick` o un prompt acotado para cambios pequeños.
 
 ## Límites
 

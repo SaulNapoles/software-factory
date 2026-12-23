@@ -1,6 +1,7 @@
 ---
 name: playbook-mobile-cross
 description: Playbook for cross-platform mobile - choosing Flutter vs React Native/Expo vs Kotlin Multiplatform vs Capacitor, architecture, offline, push, payments, deep links, OTA updates, testing and store builds. Use when one codebase must target iOS and Android.
+disable-model-invocation: true
 ---
 
 # Cross-platform mobile playbook

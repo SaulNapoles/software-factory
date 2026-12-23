@@ -1,6 +1,6 @@
 ---
 name: tech-writer
-description: Writes and maintains documentation - READMEs, API docs, ADR index, runbooks, user guides, release notes, changelogs and client handover packages. Use during release and handover, or whenever docs are stale.
+description: "READMEs, API docs, runbooks, changelogs and handover. Only when the user asks for or approves it."
 model: sonnet
 color: cyan
 tools: Read, Write, Edit, Glob, Grep, Bash

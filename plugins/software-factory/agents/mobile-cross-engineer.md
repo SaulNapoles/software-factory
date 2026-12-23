@@ -1,6 +1,6 @@
 ---
 name: mobile-cross-engineer
-description: Builds cross-platform mobile apps with Flutter, React Native (Expo), Kotlin Multiplatform or Capacitor, including offline, push, payments, deep links and store-ready builds. Use when one codebase must target iOS and Android.
+description: "Cross-platform mobile: Flutter, React Native/Expo, KMP, Capacitor. Only when the user asks for or approves it."
 model: sonnet
 color: cyan
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

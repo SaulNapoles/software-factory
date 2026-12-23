@@ -162,7 +162,7 @@ Al día siguiente, abre la misma carpeta, escribe `/software-factory:status` y c
 
 1. **Sé específico.** "Agrega un botón de WhatsApp verde abajo a la derecha con el número 662…" funciona mejor y cuesta menos que "mejora la página".
 2. **Empieza pequeño.** Primero la versión mínima; luego mejoras con `ship-feature`.
-3. **Usa `quick` para cambios chicos.** Lanza un solo agente en vez del equipo completo.
+3. **Trabaja con un solo agente**, que es lo normal en todos los comandos. Usa `quick` para cambios chicos y `--team` solo cuando el proyecto lo justifique: cada agente extra gasta uso aparte.
 4. **Web antes que app de tienda.** Más barato, más rápido, sin Mac ni cuotas.
 5. **Revisa `/usage`** al terminar cada fase. Si tu plan se agota pronto, cambia el modo a `ahorro` en `/config`.
 6. **Detén lo que no va bien.** Presiona `Esc` si ves que va por mal camino y explica qué quieres.

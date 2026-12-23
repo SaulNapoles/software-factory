@@ -1,6 +1,7 @@
 ---
 name: secure-sdlc
 description: The factory's secure software development lifecycle - which security activity happens in each phase, who owns it, which artifact it produces, and how to scale it by risk profile (aligned with NIST SSDF, OWASP SAMM, ASVS/MASVS). Use when planning any project or deciding which security work applies.
+disable-model-invocation: true
 ---
 
 # Secure SDLC (shift left, keep watching right)

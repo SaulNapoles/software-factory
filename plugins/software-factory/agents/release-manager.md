@@ -1,6 +1,6 @@
 ---
 name: release-manager
-description: Prepares and gates releases - versioning, changelog, store/registry submission readiness (App Store, Google Play, Microsoft Store, Mac notarization, Samsung/Amazon/Roku/Garmin stores), staged rollout, rollback and post-release monitoring. Use before any publish.
+description: "Versioning, store requirements, rollout and rollback. Only when the user asks for or approves it."
 model: sonnet
 color: orange
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

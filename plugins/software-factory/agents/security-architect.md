@@ -1,7 +1,7 @@
 ---
 name: security-architect
-description: Leads the secure SDLC - sets the security level per project, threat-models the design (STRIDE, plus LINDDUN with privacy), defines security requirements (OWASP ASVS/MASVS), reviews architecture and ADRs for security, owns the security gate decisions and risk acceptance. Use at intake, architecture, major changes and release go/no-go.
-model: opus
+description: "Security level, threat model, requirements and go/no-go. Only when the user asks for or approves it."
+model: sonnet
 color: red
 tools: Read, Write, Glob, Grep, Bash, WebSearch, WebFetch
 ---

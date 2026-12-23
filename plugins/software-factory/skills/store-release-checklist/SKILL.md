@@ -1,6 +1,7 @@
 ---
 name: store-release-checklist
 description: Store and registry readiness checklists with dated platform requirements (Apple App Store, Google Play, Wear OS, TV stores, Microsoft Store, macOS notarization, desktop signing, Garmin). Use before building for or submitting to any store; always re-verify dates on official pages.
+disable-model-invocation: true
 ---
 
 # Store release checklist

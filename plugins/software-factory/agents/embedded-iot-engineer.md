@@ -1,6 +1,6 @@
 ---
 name: embedded-iot-engineer
-description: Builds firmware and IoT systems - ESP32/Arduino/PlatformIO, Raspberry Pi/Linux edge, Zephyr/FreeRTOS, MQTT, BLE, OTA updates, device provisioning and cloud ingestion. Use for hardware-adjacent software.
+description: "Firmware and IoT: ESP32, Raspberry Pi, MQTT, BLE, OTA. Only when the user asks for or approves it."
 model: sonnet
 color: orange
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

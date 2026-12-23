@@ -1,6 +1,7 @@
 ---
 name: playbook-ios
 description: Playbook for native Apple apps in Swift - SwiftUI architecture, concurrency, persistence, networking, widgets/App Intents, StoreKit, privacy manifests, testing and App Store requirements. Use for iOS/iPadOS/macOS native work.
+disable-model-invocation: true
 ---
 
 # iOS / Apple platforms playbook

@@ -1,6 +1,6 @@
 ---
 name: data-engineer
-description: Builds data pipelines, warehouses, analytics models and dashboards (ELT/ETL, dbt, orchestration, streaming, DuckDB/BigQuery/Snowflake/ClickHouse/Postgres) with data quality and privacy controls. Use for analytics and data platform work.
+description: "Data pipelines, warehouses, analytics models and dashboards. Only when the user asks for or approves it."
 model: sonnet
 color: yellow
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

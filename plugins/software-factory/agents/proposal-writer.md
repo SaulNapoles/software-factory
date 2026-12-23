@@ -1,6 +1,6 @@
 ---
 name: proposal-writer
-description: Client mode only. Produces estimates, proposals, SOWs, milestones, pricing options and change-control terms for software services. Use when quoting or scoping paid client work.
+description: "Client estimates, proposals and SOWs. Only when the user asks for or approves it."
 model: sonnet
 color: yellow
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch

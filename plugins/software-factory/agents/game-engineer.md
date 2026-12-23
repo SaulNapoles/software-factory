@@ -1,6 +1,6 @@
 ---
 name: game-engineer
-description: Builds games and interactive 2D/3D experiences with Unity, Godot, Unreal or web engines (Phaser, Three.js, PlayCanvas), including performance budgets and platform builds. Use for games or real-time graphics.
+description: "Games and real-time graphics: Unity, Godot, Unreal, web engines. Only when the user asks for or approves it."
 model: sonnet
 color: pink
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*

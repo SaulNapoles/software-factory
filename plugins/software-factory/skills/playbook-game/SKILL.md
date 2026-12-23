@@ -1,6 +1,7 @@
 ---
 name: playbook-game
 description: Playbook for games and real-time graphics - engine choice (Unity, Godot, Unreal, web), core-loop prototyping, performance budgets, data-driven design, input, saves, monetization compliance and platform builds. Use for game projects.
+disable-model-invocation: true
 ---
 
 # Game playbook

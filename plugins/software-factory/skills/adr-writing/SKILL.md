@@ -1,6 +1,7 @@
 ---
 name: adr-writing
 description: Template and rules for Architecture Decision Records (ADRs) in .factory/adr/. Use whenever a significant technical decision is made or changed.
+disable-model-invocation: true
 ---
 
 # ADR writing

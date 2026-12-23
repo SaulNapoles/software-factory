@@ -1,6 +1,6 @@
 ---
 name: wearable-engineer
-description: Builds smartwatch and wearable apps - watchOS (SwiftUI, WidgetKit complications), Wear OS (Compose for Wear OS, Tiles, complications, Health Services), Garmin Connect IQ and companion-phone sync. Use for anything worn on the wrist.
+description: "Watch apps: watchOS, Wear OS, Garmin. Only when the user asks for or approves it."
 model: sonnet
 color: orange
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__context7__*
