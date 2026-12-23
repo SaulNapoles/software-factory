@@ -1,0 +1,14 @@
+{
+  "name": "factory-hub",
+  "description": "Marketplace privado de la fábrica de software",
+  "owner": {
+    "name": "Saul Nápoles"
+  },
+  "plugins": [
+    {
+      "name": "software-factory",
+      "source": "./plugins/software-factory",
+      "description": "Fábrica de software multi-agente: del brief del cliente a la tienda de apps, para cualquier plataforma."
+    }
+  ]
+}

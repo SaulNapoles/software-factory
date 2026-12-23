@@ -1,0 +1,100 @@
+# DevSecOps security gates — starter template from the software-factory plugin.
+# BEFORE USE: pin every action to a full commit SHA and every image to a digest
+# after checking current releases; adjust paths/languages; tune rules to cut noise.
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"   # weekly re-scan for newly published CVEs
+
+permissions: {}            # least privilege; grant per job
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Secrets (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4          # pin by SHA
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
+            git /repo --redact --no-banner --exit-code 1   # pin image by digest
+
+  sast:
+    name: SAST (semgrep)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: semgrep
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:latest \
+            semgrep scan --config p/default --config p/owasp-top-ten \
+            --sarif --output semgrep.sarif --error --severity ERROR
+      - uses: github/codeql-action/upload-sarif@v4   # verify current major, pin by SHA
+        if: always()
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+
+  sca:
+    name: Dependencies (osv-scanner)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: osv-scanner
+        run: |
+          docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:latest \
+            scan source -r /src
+
+  iac:
+    name: IaC & Dockerfiles (trivy config)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: trivy config
+        run: |
+          docker run --rm -v "$PWD:/src" aquasec/trivy:latest \
+            config --severity HIGH,CRITICAL --exit-code 1 /src
+
+  workflows:
+    name: Workflow lint (actionlint + zizmor)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color
+      - run: pipx run zizmor --min-severity medium .github/workflows
+
+  # image:   build your image, then:  trivy image --severity CRITICAL --exit-code 1 --ignore-unfixed <image>
+  # sbom:    syft <image-or-dir> -o cyclonedx-json > sbom.cdx.json  (upload as release asset)
+  # sign:    cosign sign --yes <image@digest>   (keyless with id-token: write)
+  # dast:    zaproxy baseline against the ephemeral/staging URL after deploy:
+  #          docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t "$STAGING_URL" -I

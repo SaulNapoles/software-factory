@@ -1,0 +1,51 @@
+{
+  "name": "software-factory",
+  "displayName": "Software Factory",
+  "version": "0.3.0",
+  "description": "Fábrica de software con agentes orquestados y ciclo de desarrollo seguro (DevSecOps): producto, arquitectura, ingeniería multiplataforma (web, backend, iOS, Android, cross-mobile, desktop, wearables, TV, juegos, IA, datos, IoT), QA, gremio de seguridad (security architect, AppSec, DevSecOps, privacidad, pentest, SecOps), release y gates humanos.",
+  "author": {
+    "name": "Saul Nápoles"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "appsec",
+    "desktop",
+    "devops",
+    "devsecops",
+    "fullstack",
+    "mobile",
+    "multi-agent",
+    "orchestration",
+    "qa",
+    "sbom",
+    "security",
+    "software-factory",
+    "threat-modeling",
+    "tv",
+    "wearables"
+  ],
+  "userConfig": {
+    "experience_level": {
+      "type": "string",
+      "title": "Tu nivel técnico",
+      "description": "Cómo te explican las cosas los agentes. no-tecnico: lenguaje sencillo, sin jerga, con recomendación clara en cada decisión. intermedio: términos técnicos explicados. experto: directo y técnico.",
+      "options": [
+        "no-tecnico",
+        "intermedio",
+        "experto"
+      ],
+      "default": "no-tecnico"
+    },
+    "cost_mode": {
+      "type": "string",
+      "title": "Modo de costo",
+      "description": "ahorro: menos agentes y modelos más baratos. equilibrado: recomendado. calidad: más revisiones y modelos más potentes.",
+      "options": [
+        "ahorro",
+        "equilibrado",
+        "calidad"
+      ],
+      "default": "equilibrado"
+    }
+  }
+}

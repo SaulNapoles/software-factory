@@ -1,0 +1,20 @@
+# pre-commit hooks — starter from the software-factory plugin.
+# Install: pipx install pre-commit && pre-commit install
+# Update revs with `pre-commit autoupdate` and review the changes before committing.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.0            # verify latest
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0             # verify latest
+    hooks:
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.12.0            # verify latest
+    hooks:
+      - id: hadolint-docker

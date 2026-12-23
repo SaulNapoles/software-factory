@@ -1,0 +1,10 @@
+# gitleaks config — extends the default rules. Add allowlists only with a justification comment.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known non-secrets (test fixtures, examples)"
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)testdata/''',
+]

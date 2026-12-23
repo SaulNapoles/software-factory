@@ -1,0 +1,18 @@
+# Dependabot — starter from the software-factory plugin. Add one entry per ecosystem in the repo.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule: { interval: "weekly" }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: "npm"            # or pip, gomod, cargo, gradle, maven, nuget, pub, swift, docker, terraform…
+    directory: "/"
+    schedule: { interval: "weekly" }
+    open-pull-requests-limit: 10
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule: { interval: "weekly" }
