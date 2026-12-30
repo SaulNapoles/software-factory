@@ -73,21 +73,8 @@ Responde: **GitHub.com → HTTPS → Yes → Login with a web browser**. Copia e
 gh auth setup-git
 ```
 
-### Paso 3. Sube la fábrica a tu GitHub (privado)
-1. Descomprime `software-factory.zip` en tu carpeta de Documentos.
-2. Abre los archivos `plugins/software-factory/.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` con un editor de texto (Bloc de notas o TextEdit en modo texto plano) y revisa que aparezca tu nombre. Guarda.
-3. En la Terminal:
-```
-cd ~/Documents/software-factory
-git init -b main
-git add .
-git commit -m "fabrica de software"
-gh repo create software-factory --private --source=. --push
-```
-> Aunque tu sistema muestre la carpeta como "Documentos", en la Terminal se llama `Documents`. Si `git commit` te pide nombre y correo, ejecuta `git config --global user.name "Tu Nombre"` y `git config --global user.email "tu@correo.com"` y repite el commit.
-
-### Paso 4. Instala la fábrica en Claude Code
-Sustituye `SaulNapoles` por tu usuario de GitHub (puedes verlo con `gh api user --jq .login`):
+### Paso 3. Instala la fábrica en Claude Code
+En la Terminal:
 ```
 claude plugin marketplace add SaulNapoles/software-factory
 claude plugin install software-factory@factory-hub
@@ -98,7 +85,7 @@ claude plugin list
 ```
 Debe aparecer `software-factory@factory-hub` como **enabled**. Como la Terminal y la app de escritorio comparten la configuración, la fábrica también aparecerá en la app.
 
-### Paso 5. Configura tu nivel
+### Paso 4. Configura tu nivel
 La primera vez, Claude Code te pide dos opciones de la fábrica. También puedes cambiarlas después en `/config`:
 - **Tu nivel técnico:** elige `no-tecnico`. Así todo se te explica sin jerga.
 - **Modo de costo:** `equilibrado` es lo recomendado; usa `ahorro` si tu plan se acaba rápido.
@@ -121,7 +108,7 @@ La primera vez, Claude Code te pide dos opciones de la fábrica. También puedes
 4. El asistente revisa tu computadora, te hace unas preguntas (casi todas de opción múltiple, con una opción recomendada) y te dice qué conviene construir, qué cuesta y qué hará primero.
 
 ### Ejemplo de lo que puedes escribir
-> "Quiero una página web para la cafetería de mi familia, con fotos, precios, un formulario para pedir fechas y un botón de WhatsApp."
+> "Quiero una página web para la cafetería de mi familia, con fotos, precios, un formulario para reservar mesa y un botón de WhatsApp."
 
 La fábrica la clasificará como proyecto **pequeño (S)**, usará el kit *landing* o *reservas* y te pedirá aprobar el alcance antes de construir.
 
@@ -175,7 +162,7 @@ Al día siguiente, abre la misma carpeta, escribe `/software-factory:status` y c
 | Ves esto | Qué significa | Qué hacer |
 |---|---|---|
 | `command not found: claude` | La Terminal no encuentra Claude Code | Cierra y abre la Terminal; si sigue, repite el Paso 1 |
-| `Plugin not found` o error al instalar | El nombre o el acceso al repo están mal | Revisa `SaulNapoles`; ejecuta `gh auth setup-git` y repite el Paso 4 |
+| `Plugin not found` o error al instalar | El nombre está mal escrito o no hay conexión | Copia los comandos tal cual y repite el Paso 3 |
 | "Blocked by software-factory guard" | Una protección detuvo algo peligroso (contraseñas en el código, borrar todo…) | Es buena señal. Pregunta "¿qué bloqueaste y por qué?" |
 | "UNVERIFIED LOCALLY" | No se pudo probar en tu computadora (falta una herramienta o una Mac) | Pregunta "¿qué me falta para verificarlo?" o usa `/software-factory:setup-check` |
 | "You've hit your limit" | Se agotó el uso de tu plan por ahora | Espera a que se renueve o cambia a modo `ahorro`; nada se pierde |

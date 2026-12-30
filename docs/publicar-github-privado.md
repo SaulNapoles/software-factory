@@ -1,4 +1,6 @@
-# Publicar la fábrica en un repositorio privado de GitHub
+# Publicar tu propia copia en un repositorio privado de GitHub
+
+Solo hace falta si quieres mantener una versión modificada. Para usar la fábrica, sigue el README. Sustituye `TU-USUARIO` por tu usuario de GitHub.
 
 Este repo es un marketplace de Claude Code (`.claude-plugin/marketplace.json`, nombre `factory-hub`) que lista el plugin `software-factory` (`plugins/software-factory/`).
 
@@ -18,33 +20,33 @@ git init -b main
 git add .
 git commit -m "feat: initial software factory plugin"
 gh auth login                      # una sola vez
-gh repo create SaulNapoles/software-factory --private --source=. --push
+gh repo create TU-USUARIO/software-factory --private --source=. --push
 ```
 
 ## 3. Instalar en tu máquina (y en las de tu equipo)
 ```bash
 gh auth setup-git                  # guarda credenciales HTTPS para git
-claude plugin marketplace add SaulNapoles/software-factory
+claude plugin marketplace add TU-USUARIO/software-factory
 claude plugin install software-factory@factory-hub
 ```
 Claude Code clona con las credenciales que ya tenga tu máquina (SSH con llave cargada en `ssh-agent`, o HTTPS vía credential helper). No tiene token propio y `marketplace.json` no guarda ninguno. Sin llave SSH de GitHub: `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
 
-Dentro de una sesión: `/plugin marketplace add SaulNapoles/software-factory` y `/plugin install software-factory@factory-hub`.
+Dentro de una sesión: `/plugin marketplace add TU-USUARIO/software-factory` y `/plugin install software-factory@factory-hub`.
 
 ## 4. Actualizaciones
 - Cada release: **sube `version`** en `plugin.json` (con `version` fijo, los usuarios no reciben commits nuevos hasta que cambie) y haz push. Alternativa: omite `version` y los usuarios siguen tus commits.
 - Los usuarios actualizan con `claude plugin marketplace update factory-hub` y `claude plugin update software-factory@factory-hub`, o activan **Enable auto-update** en `/plugin` → Marketplaces. Para repos privados el auto-update necesita credenciales guardadas (`gh auth setup-git`); un `GITHUB_TOKEN` solo funciona a través de un credential helper como el de `gh`.
-- Canales stable/latest: dos marketplaces con distinto `name` apuntando a ramas distintas, o `#<rama>` al añadir (`SaulNapoles/software-factory#stable`).
+- Canales stable/latest: dos marketplaces con distinto `name` apuntando a ramas distintas, o `#<rama>` al añadir (`TU-USUARIO/software-factory#stable`).
 
 ## 5. Compartir con un proyecto o equipo
 ```bash
-claude plugin marketplace add SaulNapoles/software-factory --scope project
+claude plugin marketplace add TU-USUARIO/software-factory --scope project
 ```
 Haz commit del `.claude/settings.json` que genera: cada compañero que confíe en la carpeta recibe el marketplace registrado.
 
 ## 6. Etiquetado de versiones (recomendado)
 ```bash
-git tag v0.1.0 && git push --tags
+git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
 ## Problemas comunes

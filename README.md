@@ -1,8 +1,8 @@
 # Software Factory
 
-Plugin privado de Claude Code: 31 agentes y 50 skills que llevan una idea, el brief de un cliente o un código existente hasta una versión lista para publicar, con seguridad en cada fase y tres aprobaciones humanas.
+Plugin de Claude Code: 31 agentes y 50 skills que llevan una idea, el brief de un cliente o un código existente hasta una versión lista para publicar, con seguridad en cada fase y tres aprobaciones humanas.
 
-**Versión:** 0.5.1 · **Marketplace:** `factory-hub` · **Licencia:** privada
+**Versión:** 0.5.1 · **Marketplace:** `factory-hub` · **Licencia:** [MIT](LICENSE)
 
 - ¿No programas? Empieza por la [guía para personas que no programan](docs/guia-no-programadores.md).
 - Qué cambió y qué falta: [revisión 0.5.0](docs/revision-0.5.0.md).
@@ -12,7 +12,6 @@ Plugin privado de Claude Code: 31 agentes y 50 skills que llevan una idea, el br
 Necesitas Claude Code 2.1.271 o posterior, `git`, `bash` y `jq` o `python3` (los hooks no protegen sin uno de los dos).
 
 ```bash
-gh auth login && gh auth setup-git      # una sola vez, para leer este repo privado
 claude plugin marketplace add SaulNapoles/software-factory
 cd mi-proyecto
 claude plugin install software-factory@factory-hub --scope project
@@ -74,7 +73,7 @@ Cada solicitud puede lanzar **1 agente** de la fábrica (3 en modo `calidad`); d
 
 `guard-bash` y `guard-commit` vigilan `Bash` y las herramientas `run` y `run_batch` de tersa. Otros servidores MCP que ejecuten comandos no pasan por ellos.
 
-Son una red de seguridad, no un sandbox: un comando rebuscado puede evadirlas. Revisa lo que apruebas.
+Son una red de seguridad, no un sandbox: un comando rebuscado puede evadirlas. Revisa lo que apruebas. Los límites conocidos, cómo reportar un fallo y cómo comprobar una versión están en [SECURITY.md](SECURITY.md).
 
 ## Desarrollo del plugin
 
@@ -83,7 +82,7 @@ bash tests/hooks.sh && python3 tests/structure.py
 claude plugin validate ./plugins/software-factory && claude plugin validate .
 ```
 
-Para publicar cambios, sube `version` en `plugins/software-factory/.claude-plugin/plugin.json` y en este README. Sin eso, las instalaciones no se actualizan. Para recibirlos:
+Para publicar cambios, sube `version` en `plugins/software-factory/.claude-plugin/plugin.json` y en este README. Sin eso, las instalaciones no se actualizan. Al subir la etiqueta `vX.Y.Z`, el workflow `release` repite las pruebas, firma el paquete con una atestación y lo publica. Para recibir los cambios:
 
 ```bash
 claude plugin marketplace update factory-hub

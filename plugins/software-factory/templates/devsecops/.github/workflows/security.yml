@@ -1,6 +1,6 @@
 # DevSecOps security gates — starter template from the software-factory plugin.
-# BEFORE USE: pin every action to a full commit SHA and every image to a digest
-# after checking current releases; adjust paths/languages; tune rules to cut noise.
+# Actions are pinned to a commit SHA and images to a digest (checked 2026-12-30).
+# BEFORE USE: update the pins to current releases; adjust paths/languages; tune rules to cut noise.
 name: security
 
 on:
@@ -23,14 +23,14 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4          # pin by SHA
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: gitleaks
         run: |
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
-            git /repo --redact --no-banner --exit-code 1   # pin image by digest
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git /repo --redact --no-banner --exit-code 1
 
   sast:
     name: SAST (semgrep)
@@ -39,15 +39,15 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: semgrep
         run: |
-          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:latest \
+          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.190.0@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402 \
             semgrep scan --config p/default --config p/owasp-top-ten \
             --sarif --output semgrep.sarif --error --severity ERROR
-      - uses: github/codeql-action/upload-sarif@v4   # verify current major, pin by SHA
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         if: always()
         continue-on-error: true   # private repos without GitHub Code Security cannot receive SARIF; the semgrep step above is the gate
         with:
@@ -60,13 +60,13 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: osv-scanner
         run: |
           rc=0
-          docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:latest \
+          docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:v2.8.1@sha256:d643fe87a1690564aad3675d994a2b602b03ac8284f54ee832b2222d0c0c2612 \
             scan source -r /src || rc=$?
           # 128 = no packages found (e.g. a static site without a lockfile)
           if [ "$rc" -eq 128 ]; then echo "No dependencies to scan"; exit 0; fi
@@ -78,12 +78,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: trivy config
         run: |
-          docker run --rm -v "$PWD:/src" aquasec/trivy:latest \
+          docker run --rm -v "$PWD:/src" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             config --severity HIGH,CRITICAL --exit-code 1 /src
 
   workflows:
@@ -92,11 +92,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color
-      - run: pipx run zizmor --min-severity medium .github/workflows
+      - run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
+      - run: pipx run zizmor==1.34.0 --min-severity medium .github/workflows
 
   # image:   build your image, then:  trivy image --severity CRITICAL --exit-code 1 --ignore-unfixed <image>
   # sbom:    syft <image-or-dir> -o cyclonedx-json > sbom.cdx.json  (upload as release asset)

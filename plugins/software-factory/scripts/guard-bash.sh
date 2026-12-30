@@ -17,8 +17,8 @@ ask() { [ -n "$ASK" ] || ASK="$1"; }
 # then drop quotes so "$HOME" and $HOME look the same.
 SQ="'"
 CMD="$(printf '%s' "$RAW" | tr '\n' ';' \
-  | sed -E "s/(-[a-z]*m|--message|--title|--body|--notes)([ =]+)(\"[^\"\$\`]*\"|$SQ[^$SQ]*$SQ)/\1 MSG/g" \
-  | sed -E -e ':a' -e "s/(git[[:space:]]([^;&|]*[[:space:]])?-[cC][[:space:]]+)[^[:space:]\"$SQ]*(\"[^\"!\$\`]*\"|$SQ[^$SQ!]*$SQ)/\1VALUE/" -e 'ta' \
+  | sed -E "s/(-[a-z]*m|--message|--title|--body|--notes)([ =]+)(\"[^\"\$\`]*\"|${SQ}[^$SQ]*$SQ)/\1 MSG/g" \
+  | sed -E -e ':a' -e "s/(git[[:space:]]([^;&|]*[[:space:]])?-[cC][[:space:]]+)[^[:space:]\"$SQ]*(\"[^\"!\$\`]*\"|${SQ}[^$SQ!]*$SQ)/\1VALUE/" -e 'ta' \
   | tr -d "\"$SQ")"
 has()  { printf '%s\n' "$CMD" | grep -Eq -- "$1"; }
 hasi() { printf '%s\n' "$CMD" | grep -Eiq -- "$1"; }

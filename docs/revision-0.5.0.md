@@ -35,4 +35,3 @@ Las sesiones no son comparables con exactitud: la primera incluye más que la au
 2. **Comparar contra Claude Code sin el plugin** con `claude plugin eval`. Lo que no mejore el resultado, se elimina.
 3. **Reducir roles** que nadie use después de 3 o 4 funciones.
 4. **Kits con código** a partir de proyectos ya construidos.
-5. **Fijar a un SHA** las acciones de la plantilla de seguridad.

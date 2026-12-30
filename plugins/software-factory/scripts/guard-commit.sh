@@ -64,6 +64,7 @@ EOS
 # resolve <base> <dir as written>: absolute path, or nothing when it does not exist.
 resolve() {
   local d; d="$(printf '%s' "$2" | tr -d "\"'")"
+  # shellcheck disable=SC2088  # literal ~ typed in the command
   case "$d" in '~'|'~/'*) d="$HOME${d#\~}" ;; '$HOME'*) d="$HOME${d#\$HOME}" ;; esac
   (cd "$1" 2>/dev/null && cd -- "$d" 2>/dev/null && pwd)
 }

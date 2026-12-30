@@ -57,6 +57,7 @@ shell_cwd() {
 # git followed by any global options (-c k=v, -C dir, --no-pager…). Append the subcommand.
 # Groups: 5 in total, so the next one in a sed expression is \6.
 _VAL="([^[:space:]\"']|\"[^\"]*\"|'[^']*')+"
+# shellcheck disable=SC2034  # used by the guards that source this file
 GIT="git([[:space:]]+(-[cC][[:space:]]+$_VAL|--(git-dir|work-tree|namespace)[[:space:]]+$_VAL|--?[^[:space:]]+))*"
 
 project_dir() {
