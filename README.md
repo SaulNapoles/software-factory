@@ -5,7 +5,7 @@ Plugin de Claude Code: 31 agentes y 50 skills que llevan una idea, el brief de u
 **Versión:** 0.5.1 · **Marketplace:** `factory-hub` · **Licencia:** [MIT](LICENSE)
 
 - ¿No programas? Empieza por la [guía para personas que no programan](docs/guia-no-programadores.md).
-- Qué cambió y qué falta: [revisión 0.5.0](docs/revision-0.5.0.md).
+- Qué cambió en cada versión: [cambios](CHANGELOG.md). Qué falta: [pendientes](docs/revision-0.5.0.md#pendientes-en-orden).
 - ¿Quieres probarla y ayudar a mejorarla? Lee [cómo contribuir](CONTRIBUTING.md).
 
 ## Instalación
@@ -83,7 +83,7 @@ bash tests/hooks.sh && python3 tests/structure.py
 claude plugin validate ./plugins/software-factory && claude plugin validate .
 ```
 
-Para publicar cambios, sube `version` en `plugins/software-factory/.claude-plugin/plugin.json` y en este README. Sin eso, las instalaciones no se actualizan. Al subir la etiqueta `vX.Y.Z`, el workflow `release` repite las pruebas, firma el paquete con una atestación y lo publica. Para recibir los cambios:
+Para publicar cambios, sube `version` en `plugins/software-factory/.claude-plugin/plugin.json` y en este README, y explica los cambios en `CHANGELOG.md`. Si no subes la versión, las instalaciones no se actualizan. Al subir la etiqueta `vX.Y.Z`, el workflow `release` repite las pruebas, firma el paquete con una atestación y lo publica. Para recibir los cambios:
 
 ```bash
 claude plugin marketplace update factory-hub
