@@ -30,5 +30,7 @@ for a in agents:
     if re.search(r"^model: opus", t, re.M): err.append(f"agente {a}: usa Opus por defecto")
 v = json.loads((P / ".claude-plugin/plugin.json").read_text())["version"]
 if f"**Versión:** {v}" not in (R / "README.md").read_text(): err.append(f"README.md no menciona la versión {v}")
+last = re.search(r"^## (\S+)", (R / "CHANGELOG.md").read_text(), re.M)
+if not last or last[1] != v: err.append(f"CHANGELOG.md: la primera entrada no es la versión {v}")
 print("\n".join(err) or f"Estructura correcta: {len(agents)} agentes, {len(skills)} skills, v{v}")
 sys.exit(bool(err))
