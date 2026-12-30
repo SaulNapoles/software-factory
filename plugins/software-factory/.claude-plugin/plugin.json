@@ -1,7 +1,7 @@
 {
   "name": "software-factory",
   "displayName": "Software Factory",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Fábrica de software con agentes orquestados y ciclo de desarrollo seguro (DevSecOps): producto, arquitectura, ingeniería multiplataforma (web, backend, iOS, Android, cross-mobile, desktop, wearables, TV, juegos, IA, datos, IoT), QA, gremio de seguridad (security architect, AppSec, DevSecOps, privacidad, pentest, SecOps), release y gates humanos.",
   "author": {
     "name": "Saul Nápoles"

@@ -2,7 +2,7 @@
 
 Plugin privado de Claude Code: 31 agentes y 50 skills que llevan una idea, el brief de un cliente o un código existente hasta una versión lista para publicar, con seguridad en cada fase y tres aprobaciones humanas.
 
-**Versión:** 0.5.0 · **Marketplace:** `factory-hub` · **Licencia:** privada
+**Versión:** 0.5.1 · **Marketplace:** `factory-hub` · **Licencia:** privada
 
 - ¿No programas? Empieza por la [guía para personas que no programan](docs/guia-no-programadores.md).
 - Qué cambió y qué falta: [revisión 0.5.0](docs/revision-0.5.0.md).
@@ -65,12 +65,14 @@ Cada solicitud puede lanzar **1 agente** de la fábrica (3 en modo `calidad`); d
 
 | Hook | Qué hace |
 |---|---|
-| `guard-bash` | Bloquea borrados masivos, force-push a main y scripts remotos. Pide confirmación para publicar, desplegar, tocar bases remotas, hacer push a main o escanear objetivos no locales. |
-| `guard-commit` | Revisa lo que entra al commit y lo bloquea si hay secretos o archivos `.env`. Usa `gitleaks` además, si está instalado. |
+| `guard-bash` | Bloquea borrados masivos (raíz, home y sus carpetas principales, `.git`, carpeta actual o superior), force-push a main y scripts remotos. Pide confirmación para publicar, desplegar, tocar bases remotas, hacer push a main o escanear objetivos no locales. |
+| `guard-commit` | Revisa lo que entra al commit y lo bloquea si hay secretos o archivos con credenciales (`.env`, `.dev.vars`, `*.p8`, `service-account*.json`). Usa `gitleaks` además, si está instalado. |
 | `guard-agents` | Pide permiso cuando una solicitud lanza más agentes que el límite. |
-| `guard-secrets` | Impide escribir llaves o archivos `.env` reales. |
+| `guard-secrets` | Impide escribir llaves o archivos de credenciales reales. |
 | `autoformat` | Formatea con la herramienta del proyecto. |
 | `session-start`, `log-subagent` | Recuperan el estado y registran la actividad. |
+
+`guard-bash` y `guard-commit` vigilan `Bash` y las herramientas `run` y `run_batch` de tersa. Otros servidores MCP que ejecuten comandos no pasan por ellos.
 
 Son una red de seguridad, no un sandbox: un comando rebuscado puede evadirlas. Revisa lo que apruebas.
 

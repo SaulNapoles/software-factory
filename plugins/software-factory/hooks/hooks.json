@@ -22,7 +22,7 @@
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "^(Bash|mcp__(.*_)?tersa__run(_batch)?)$",
         "hooks": [
           {
             "type": "command",
