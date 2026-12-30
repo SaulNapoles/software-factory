@@ -6,7 +6,7 @@ Lo que cambia en cada versión para quien usa la fábrica. La más reciente va p
 
 Primera versión pública.
 
-- **Los hooks también vigilan tersa:** revisan los comandos de sus herramientas `run` y `run_batch`, no solo los de `Bash`.
+- **Los hooks ya no vigilan solo `Bash`:** también revisan los comandos ejecutados con [herramientas MCP compatibles](SECURITY.md#qué-no-cubren-los-hooks).
 - **Más secretos detectados:** claves de OpenAI, SendGrid y Telegram, claves `service_role` de Supabase, webhooks y URL de bases de datos con contraseña.
 - **Más archivos de credenciales bloqueados:** `.dev.vars`, `*.p8` y `service-account*.json`.
 - **Más borrados bloqueados:** la carpeta actual escrita como `$PWD`, `.git`, las carpetas superiores, las principales de tu usuario y `find … -delete` sin filtro.

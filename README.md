@@ -72,7 +72,7 @@ Cada solicitud puede lanzar **1 agente** de la fábrica (3 en modo `calidad`); d
 | `autoformat` | Formatea con la herramienta del proyecto. |
 | `session-start`, `log-subagent` | Recuperan el estado y registran la actividad. |
 
-`guard-bash` y `guard-commit` vigilan `Bash` y las herramientas `run` y `run_batch` de tersa. Otros servidores MCP que ejecuten comandos no pasan por ellos.
+`guard-bash` y `guard-commit` vigilan `Bash` y algunas herramientas MCP que ejecutan comandos; [SECURITY.md](SECURITY.md#qué-no-cubren-los-hooks) dice cuáles. Las demás no pasan por ellos.
 
 Son una red de seguridad, no un sandbox: un comando rebuscado puede evadirlas. Revisa lo que apruebas. Los límites conocidos, cómo reportar un fallo y cómo comprobar una versión están en [SECURITY.md](SECURITY.md).
 

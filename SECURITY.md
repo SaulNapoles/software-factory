@@ -9,7 +9,7 @@ No abras un issue público. Usa el reporte privado de GitHub en este repositorio
 ## Qué no cubren los hooks
 
 - Son una red de seguridad, no un sandbox. Reconocen patrones: un comando rebuscado, un script ya guardado en disco o un archivo descargado y ejecutado después pueden evadirlos.
-- Vigilan `Bash` y las herramientas `run` y `run_batch` de tersa. Otros servidores MCP que ejecuten comandos no pasan por ellos.
+- Vigilan `Bash` y, si lo tienes instalado, las herramientas `run` y `run_batch` del servidor MCP [tersa](https://github.com/SaulNapoles/tersa), que es opcional. Otros servidores MCP que ejecuten comandos no pasan por ellos.
 - La lista de comandos que piden confirmación no es completa. Por ejemplo, `git push --all`, `npm run deploy`, `prisma db push` o `git reset --hard` se ejecutan sin preguntar.
 - Sin `jq` ni `python3` no protegen.
 - La detección de secretos usa patrones conocidos. Instala `gitleaks` para ampliarla.
