@@ -6,6 +6,7 @@ Plugin de Claude Code: 31 agentes y 50 skills que llevan una idea, el brief de u
 
 - ¿No programas? Empieza por la [guía para personas que no programan](docs/guia-no-programadores.md).
 - Qué cambió y qué falta: [revisión 0.5.0](docs/revision-0.5.0.md).
+- ¿Quieres probarla y ayudar a mejorarla? Lee [cómo contribuir](CONTRIBUTING.md).
 
 ## Instalación
 
