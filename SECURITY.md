@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="" width="72" align="right">
+
 # Seguridad
 
 Este plugin instala hooks que se ejecutan en tu equipo dentro de Claude Code: leen los comandos y archivos que Claude está por usar y pueden bloquearlos o pedirte confirmación.

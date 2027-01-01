@@ -1,3 +1,5 @@
+<img src="../assets/logo.svg" alt="" width="72" align="right">
+
 # MCPs recomendados (opcionales)
 
 El plugin **no activa servidores MCP automáticamente**: instalar código de terceros es decisión tuya. Estos amplían a los agentes. Verifica el nombre de paquete y permisos antes de instalar y usa el alcance mínimo.
