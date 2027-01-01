@@ -1,3 +1,5 @@
+<img src="../assets/logo.svg" alt="" width="72" align="right">
+
 # Guía para personas que no programan
 
 Esta guía es para ti si **nunca has programado** o lo has hecho poco. No necesitas entender código para usar la fábrica. Sí necesitas seguir los pasos con calma, leer lo que te pregunta y aprobar o pedir cambios.

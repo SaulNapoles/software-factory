@@ -1,12 +1,30 @@
-# Software Factory
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="Software Factory" height="64">
+  </picture>
+</h1>
 
-Plugin de Claude Code: 31 agentes y 50 skills que llevan una idea, el brief de un cliente o un código existente hasta una versión lista para publicar, con seguridad en cada fase y tres aprobaciones humanas.
+**De una idea a una versión lista para publicar, con Claude Code.** Este plugin reúne 31 roles y 50 skills, con seguridad en cada fase y tres aprobaciones humanas. También sirve si partes del brief de un cliente o de un código existente.
 
-**Versión:** 0.5.1 · **Marketplace:** `factory-hub` · **Licencia:** [MIT](LICENSE)
+[![ci](https://github.com/SaulNapoles/software-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/SaulNapoles/software-factory/actions/workflows/ci.yml)
+[![Última versión](https://img.shields.io/github/v/release/SaulNapoles/software-factory?label=versi%C3%B3n&color=ffb454)](https://github.com/SaulNapoles/software-factory/releases/latest)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 
-- ¿No programas? Empieza por la [guía para personas que no programan](docs/guia-no-programadores.md).
-- Qué cambió en cada versión: [cambios](CHANGELOG.md). Qué falta: [pendientes](docs/revision-0.5.0.md#pendientes-en-orden).
-- ¿Quieres probarla y ayudar a mejorarla? Lee [cómo contribuir](CONTRIBUTING.md).
+<img src="assets/flujo.png" width="960" alt="Las cuatro fases: descubrir, diseñar, construir y publicar. Entre una y otra apruebas tú: G1, alcance y seguridad; G2, stack y arquitectura; G3, publicar o gastar.">
+
+**Versión:** 0.5.1 · **Marketplace:** `factory-hub`
+
+[Guía si no programas](docs/guia-no-programadores.md) · [Cambios](CHANGELOG.md) · [Pendientes](docs/revision-0.5.0.md#pendientes-en-orden) · [Seguridad](SECURITY.md) · [Cómo contribuir](CONTRIBUTING.md)
+
+## Por qué
+
+| | Qué hace | Qué ganas |
+|---|---|---|
+| **Un agente por defecto** | Claude trabaja en tu sesión y usa los roles como áreas por cubrir, no como agentes que lanzar. | Gastas menos. Un equipo solo se lanza si lo pides o lo autorizas. |
+| **Tres aprobaciones** | Se detiene antes de diseñar, de construir y de publicar. | Tú decides el alcance, la arquitectura y el gasto. |
+| **Protecciones automáticas** | Unos hooks revisan comandos, commits y archivos antes de que se ejecuten o se guarden. | Una red de seguridad contra borrados masivos y secretos filtrados. |
+| **Estado en archivos** | Guarda el avance en `.factory/`, dentro de tu proyecto. | Puedes cerrar la sesión y retomar otro día. |
 
 ## Instalación
 
@@ -20,20 +38,29 @@ claude plugin install software-factory@factory-hub --scope project
 
 Instálalo **por proyecto**, para que no agregue nada a los que no lo usan.
 
-Después ejecuta `/plugin configure software-factory@factory-hub`:
+### Configuración
+
+Abre Claude Code en tu proyecto y ejecuta `/plugin configure software-factory@factory-hub`:
 
 | Opción | Valores | Por defecto |
 |---|---|---|
 | `experience_level` | `no-tecnico`, `intermedio`, `experto` | `no-tecnico` |
 | `cost_mode` | `ahorro`, `equilibrado`, `calidad` | `equilibrado` |
 
-## Uso
+### Actualizar
 
 ```bash
-claude --agent software-factory:orchestrator   # el orquestador dirige la sesión
+claude plugin marketplace update factory-hub
+claude plugin update software-factory@factory-hub --scope project
 ```
 
-O en una sesión normal, con `/software-factory:<comando>`:
+## Uso
+
+En una sesión de Claude Code, escribe `/software-factory:<comando>`. Si no sabes cuál usar, empieza con:
+
+```
+/software-factory:start
+```
 
 | Situación | Comando |
 |---|---|
@@ -49,6 +76,12 @@ O en una sesión normal, con `/software-factory:<comando>`:
 | Cotizar a un cliente | `estimate-proposal "…"`, `market-research "…"` |
 | Estado, requisitos, aprendizaje | `status`, `setup-check`, `retro` |
 
+También puedes dejar que el orquestador dirija toda la sesión:
+
+```bash
+claude --agent software-factory:orchestrator
+```
+
 ## Cómo funciona
 
 **Un agente por defecto.** Claude hace el trabajo en tu sesión y usa los 31 roles como áreas por cubrir, no como agentes que lanzar. Clasifica el proyecto (XS, S, M o L) y cubre solo lo que ese tamaño necesita. Para usar un equipo, agrega `--team` al comando: te dirá qué agentes propone y por qué.
@@ -60,6 +93,13 @@ Cada solicitud puede lanzar **1 agente** de la fábrica (3 en modo `calidad`); d
 | **G1** | Alcance y perfil de seguridad |
 | **G2** | Stack, arquitectura y amenazas |
 | **G3** | Cualquier publicación, despliegue o gasto |
+
+## Gastar menos
+
+- `/clear` al cambiar de tarea o al terminar una fase: el estado queda en `.factory/`.
+- `/model sonnet` para el trabajo normal.
+- `/mcp`: desactiva en el proyecto los servidores que no uses.
+- `quick` o un prompt acotado para cambios pequeños.
 
 ## Protecciones automáticas
 
@@ -76,36 +116,33 @@ Cada solicitud puede lanzar **1 agente** de la fábrica (3 en modo `calidad`); d
 
 Son una red de seguridad, no un sandbox: un comando rebuscado puede evadirlas. Revisa lo que apruebas. Los límites conocidos, cómo reportar un fallo y cómo comprobar una versión están en [SECURITY.md](SECURITY.md).
 
-## Desarrollo del plugin
+## Límites
+
+- iOS, watchOS y tvOS se compilan en macOS con Xcode; relojes, TV e IoT se prueban en equipos reales. Lo que no se pudo ejecutar se marca **UNVERIFIED LOCALLY**.
+- Las reglas de tiendas y la normativa cambian: se verifican en la fuente oficial antes de publicar.
+- Contratos, impuestos y protección de datos requieren abogado y contador.
+
+## Contribuir
+
+Los issues y pull requests son bienvenidos, también si no programas: [cómo contribuir](CONTRIBUTING.md).
+
+### Desarrollo del plugin
 
 ```bash
 bash tests/hooks.sh && python3 tests/structure.py
 claude plugin validate ./plugins/software-factory && claude plugin validate .
 ```
 
-Para publicar cambios, sube `version` en `plugins/software-factory/.claude-plugin/plugin.json` y en este README, y explica los cambios en `CHANGELOG.md`. Si no subes la versión, las instalaciones no se actualizan. Al subir la etiqueta `vX.Y.Z`, el workflow `release` repite las pruebas, firma el paquete con una atestación y lo publica. Para recibir los cambios:
-
-```bash
-claude plugin marketplace update factory-hub
-claude plugin update software-factory@factory-hub --scope project
-```
+Para publicar cambios, sube `version` en `plugins/software-factory/.claude-plugin/plugin.json` y en este README, y explica los cambios en `CHANGELOG.md`. Si no subes la versión, las instalaciones no se actualizan. Al subir la etiqueta `vX.Y.Z`, el workflow `release` repite las pruebas, firma el paquete con una atestación y lo publica.
 
 ```
 .claude-plugin/marketplace.json     catálogo
 plugins/software-factory/           agents/ skills/ hooks/ scripts/ templates/
+assets/                             logo e imágenes
 docs/                               guías, mercado, revisión
 tests/                              pruebas de hooks y de estructura
 ```
 
-## Gastar menos
+## Licencia
 
-- `/clear` al cambiar de tarea o al terminar una fase: el estado queda en `.factory/`.
-- `/model sonnet` para el trabajo normal.
-- `/mcp`: desactiva en el proyecto los servidores que no uses.
-- `quick` o un prompt acotado para cambios pequeños.
-
-## Límites
-
-- iOS, watchOS y tvOS se compilan en macOS con Xcode; relojes, TV e IoT se prueban en equipos reales. Lo que no se pudo ejecutar se marca **UNVERIFIED LOCALLY**.
-- Las reglas de tiendas y la normativa cambian: se verifican en la fuente oficial antes de publicar.
-- Contratos, impuestos y protección de datos requieren abogado y contador.
+[MIT](LICENSE)

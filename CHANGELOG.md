@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="" width="72" align="right">
+
 # Cambios
 
 Lo que cambia en cada versión para quien usa la fábrica. La más reciente va primero.

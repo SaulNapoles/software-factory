@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="" width="72" align="right">
+
 # Cómo contribuir
 
 Gracias por probar la fábrica. Buscamos que mejore aquí, con lo que cada persona descubre al usarla. Puedes escribir en español o en inglés, y no hace falta programar para ayudar.
